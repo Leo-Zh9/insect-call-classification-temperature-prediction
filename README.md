@@ -1,4 +1,4 @@
-# Insect Song CNN
+# Insect Chirp Investigation
 
 ## Quick start
 
@@ -6,7 +6,7 @@ Name the species and estimate the air temperature on your own recording of a cri
 needs [uv](https://docs.astral.sh/uv/) and ffmpeg (on macOS `brew install ffmpeg`, on Debian or Ubuntu
 `sudo apt install ffmpeg`):
 
-    uvx --from git+https://github.com/Leo-Zh9/InsectSongCNN chirp-thermometer recording.wav
+    uvx --from git+https://github.com/Leo-Zh9/insect-chirp-investigation chirp-thermometer recording.wav
 
 The first run installs the package (about 1.4 GB of Python packages, mostly PyTorch) and fetches the weights from
 [Hugging Face](https://huggingface.co/Leo-Zh9/chirp-thermometer) (533 MB, checked file by file against the release
@@ -16,7 +16,7 @@ temperature in °C, a low-confidence flag and warnings.
 
 For many files, from Python:
 
-    # uv run --no-project --with git+https://github.com/Leo-Zh9/InsectSongCNN python batch.py recordings/
+    # uv run --no-project --with git+https://github.com/Leo-Zh9/insect-chirp-investigation python batch.py recordings/
     import sys
     from pathlib import Path
     from chirp_thermometer import predict
@@ -757,7 +757,7 @@ To cite the study or the models:
   title        = {Reading air temperature from insect song on unseen recordists: a neural network against
                   chirp-rate rules},
   year         = {2026},
-  howpublished = {\url{https://github.com/Leo-Zh9/InsectSongCNN}}
+  howpublished = {\url{https://github.com/Leo-Zh9/insect-chirp-investigation}}
 }
 ```
 

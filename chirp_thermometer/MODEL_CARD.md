@@ -11,11 +11,11 @@ temperature. Decision ids (N7, R24, D5 and the like) point into `notes/DECISIONS
 - **Output:** JSON with the likeliest species and their probabilities, `temperature_c`, a `low_confidence` flag,
   the count of song windows, the seconds read and a list of warnings (`chirp_thermometer/reading.py`).
 
-Weights: https://huggingface.co/Leo-Zh9/chirp-thermometer (CC BY-NC-SA 4.0). Code: https://github.com/Leo-Zh9/InsectSongCNN (MIT).
+Weights: https://huggingface.co/Leo-Zh9/chirp-thermometer (CC BY-NC-SA 4.0). Code: https://github.com/Leo-Zh9/insect-chirp-investigation (MIT).
 Paper: `paper/main.pdf`. With [uv](https://docs.astral.sh/uv/) and ffmpeg, one command installs the package, fetches
 these weights into `~/.cache/chirp-thermometer/v1` (checked against the manifest's sha256) and reads a recording:
 
-    uvx --from git+https://github.com/Leo-Zh9/InsectSongCNN chirp-thermometer recording.wav
+    uvx --from git+https://github.com/Leo-Zh9/insect-chirp-investigation chirp-thermometer recording.wav
 
 On a Mac with empty caches the first reading took 88 s and each later one 8 s. `chirp-thermometer --species` lists
 the 203 classes. Input: any file ffmpeg reads, WAV or FLAC best; at least one clear 5 s stretch of song within the

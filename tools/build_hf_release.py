@@ -21,7 +21,7 @@ from model import baselines, score_flagship as sf  # noqa: E402
 
 SRC = ROOT / "data/.cache/release/v1"
 OUT = ROOT / "data/.cache/release/hf"
-GITHUB = "https://github.com/Leo-Zh9/InsectSongCNN/blob/main/"
+GITHUB = "https://github.com/Leo-Zh9/insect-chirp-investigation/blob/main/"
 HEADER = """---
 license: cc-by-nc-sa-4.0
 library_name: pytorch
