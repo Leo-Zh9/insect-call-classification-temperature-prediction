@@ -115,7 +115,9 @@ Per recordist covers the 13 test recordists with 5 or more recordings. The worst
 and above 28 °C it is again no better than the rule. So the validation levels were optimistic, while the comparison
 with the rule survived the one clean check.
 
-`paper/make_figures.py` rebuilds every number, table and figure in the paper from files in this repository. The six
+`tools/check_test_read.py` checks the final test scores and paired recordist bootstrap against the published
+prediction CSV, without weights or audio. `paper/make_figures.py` rebuilds every number, table and figure in the
+paper from files in this repository. The six
 trained networks are on Hugging Face at [Leo-Zh9/chirp-thermometer](https://huggingface.co/Leo-Zh9/chirp-thermometer)
 under CC BY-NC-SA 4.0, with credits for every training recording; The package, below, shows how to run them.
 

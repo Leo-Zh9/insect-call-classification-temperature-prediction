@@ -29,6 +29,18 @@ carried no per-channel mean and std. `build_test_cache.py` now copies train's no
 `data/.cache/v3/meta.json` (equal to the release's `norm.json`), as val's cache uses; the rebuilt cache holds 21,292
 windows from 4,094 recordings. The second run is the one read.
 
+## Check the published predictions
+
+    python3 tools/check_test_read.py
+
+The check needs NumPy. It uses the committed CSV, the records and the fold-1 split, not the audio, weights or
+training caches. It compares the CSV's membership and labels with the scored test split, checks that each
+recordist code maps to one person and that fold-1 shares no person across its three sides, then rebuilds the
+temperature and naming scores, paired 2,000-draw recordist bootstrap and spreads. Each number must match
+the scorecard within the CSV and scorecard's rounding. The check cannot rebuild the across-outing correlations
+without the place/date/hour control's predictions. This verifies the read already on record; it does not run the
+networks again.
+
 ## Result
 
 Short answer: the network still beats the chirp-rate rule on new recordists, by about as much as on val, but every
