@@ -6,8 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  # The package, the documentation and the published test numbers, from a fresh clone.
-  # The data, training and scoring tests are left out: some are slow or build multi-GB caches.
+  # The documentation, the published test numbers and the test suite, from a fresh clone.
   test:
     runs-on: ubuntu-latest
     steps:
@@ -17,4 +16,4 @@ jobs:
       - run: uv sync --locked
       - run: uv run python tools/check_test_read.py
       - run: uv run python tools/check_docs.py
-      - run: uv run --with pytest pytest -q tests/test_package_*.py tests/test_docs.py tests/test_storage.py
+      - run: uv run --with pytest pytest -q
