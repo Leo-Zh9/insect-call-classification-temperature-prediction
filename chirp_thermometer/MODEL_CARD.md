@@ -157,6 +157,9 @@ Above 28 °C TW23 does no better than the rule, and the pull toward the middle i
 
 ## Training data, licences and credits
 
+- **Starting weights:** the ResNet-18 in each network starts from torchvision's ImageNet weights
+  (`resnet18-f37072fd.pth`). torchvision notes that pretrained models may carry terms derived from their training
+  data, and ImageNet limits use of its images to non-commercial research and education.
 - **Naming networks:** 17,576 recordings: 7,594 of xeno-canto's fold-1 train, 2,913 from ECOSoundSet, 4,454 from
   iNaturalist, 981 from BioAcoustica and 1,634 further xeno-canto rows (`README.md`, Data;
   `experiments/weather_labels/README.md`).
