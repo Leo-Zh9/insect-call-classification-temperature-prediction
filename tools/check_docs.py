@@ -151,7 +151,9 @@ def check():
                 if any(c in shown for c in "*<>{}") or norm in tracked or norm in dirs:
                     continue
                 refs.append((md, i, shown, norm))
-    ignored = set(git("check-ignore", "--stdin", stdin="\n".join(r[3] for r in refs)).split("\n"))
+    # A pattern such as data/.cache/ matches only a directory, which a fresh clone lacks: ask with the slash too.
+    asked = "\n".join(p for r in refs for p in (r[3], r[3] + "/"))
+    ignored = {p.rstrip("/") for p in git("check-ignore", "--stdin", stdin=asked).split("\n")}
     hits += [(md, i, "path", shown) for md, i, shown, norm in refs if norm not in ignored]
     return hits
 

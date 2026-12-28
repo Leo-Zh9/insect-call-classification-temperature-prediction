@@ -15,8 +15,6 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: uv sync --locked
-      # The docs name these gitignored folders, which a fresh clone does not have.
-      - run: mkdir -p data/.cache data/spectrograms
       - run: uv run python tools/check_test_read.py
       - run: uv run python tools/check_docs.py
       - run: uv run --with pytest pytest -q tests/test_package_*.py tests/test_docs.py tests/test_storage.py
