@@ -1,5 +1,45 @@
 # Insect Chirp Investigation
 
+## The study in plain words
+
+Crickets, katydids and grasshoppers sing, and each species has its own song. Many of them also sing faster when it is
+warmer, a pattern Dolbear described in 1897.
+
+This study trains neural networks to do two things from a recording alone:
+
+- **Name the species** that is singing, out of 203.
+- **Estimate the air temperature** from how the insect sings.
+
+The recordings come from public sound archives such as xeno-canto and iNaturalist. A network reads each recording as
+a picture of its sound (a spectrogram) and as a measure of the chirp rhythm. Six networks do the work: four name the
+species and two estimate the temperature.
+
+The temperature baseline is a chirp-rate formula fitted on the same training recordings and told the true species, which
+the networks have to work out from the audio. A second check asks whether the estimate follows the temperature inside
+one species, where knowing the species does not help. The test split stayed locked until after every model choice.
+
+Every score comes from recordists the networks never heard in training (a recordist is the person who makes a
+recording). A network therefore cannot pass by recognising a familiar microphone or garden.
+
+**Results so far:**
+
+- **Naming.** On the 91 species the validation recordings cover, the networks name the right species 78.8% of the
+  time, and the right species is among the top five guesses 92.6% of the time. On the test split, scored once at the
+  end, those fall to 60.7% and 79.8%. The goal is above 90%.
+- **Temperature.** The estimate is off by 2.80 °C on validation and 3.85 °C on test, with each recordist weighted
+  equally; a chirp-rate formula given the true species is off by 3.48 and 4.66 °C. The goal is an error well under
+  3 °C at every temperature; the estimate meets it only between 20 and 28 °C and is less accurate outside that
+  range.
+- **The main limit.** The temperature estimate mostly reflects when a species usually sings, not how fast this insect
+  is singing. The temperature labels are numbers that 26 recordists type in, and five of them supply 96.9% of the
+  labelled training recordings, so the networks see few examples of one species across a range of temperatures. On
+  the test split the estimate moves 0.11 °C per degree inside a species, where 1 would follow the temperature.
+
+**Reproduce:** from a clone, `uv run python tools/check_test_read.py` checks the test scores against the saved
+predictions, without weights or audio. [Quick start](#quick-start) runs the trained networks on a recording.
+[Retraining](#reproduce) needs about 95 GB of spectrograms, and the study's source rule now bars the hosts its
+recordings came from. The full report follows the quick start.
+
 ## Quick start
 
 Name the species and estimate the air temperature on your own recording of a cricket, katydid or grasshopper. It
@@ -46,38 +86,6 @@ What a recording needs:
   20 to 28 °C, and inside a species the estimate barely follows the true temperature (The short paper, below).
 
 The weights are for non-commercial use (CC BY-NC-SA 4.0); the code carries the MIT License.
-
-## The study in plain words
-
-Crickets, katydids and grasshoppers sing, and each species has its own song. Many of them also sing faster when it is
-warmer, a pattern Dolbear described in 1897.
-
-This study trains neural networks to do two things from a recording alone:
-
-- **Name the species** that is singing, out of 203.
-- **Estimate the air temperature** from how the insect sings.
-
-The recordings come from public sound archives such as xeno-canto and iNaturalist. A network reads each recording as
-a picture of its sound (a spectrogram) and as a measure of the chirp rhythm. Six networks do the work: four name the
-species and two estimate the temperature.
-
-Every score comes from recordists the networks never heard in training (a recordist is the person who makes a
-recording). A network therefore cannot pass by recognising a familiar microphone or garden.
-
-**Results so far:**
-
-- **Naming.** On the 91 species the validation recordings cover, the networks name the right species 78.8% of the
-  time, and the right species is among the top five guesses 92.6% of the time. On the test split, scored once at the
-  end, those fall to 60.7% and 79.8%. The goal is above 90%.
-- **Temperature.** The estimate is off by 2.80 °C on validation and 3.85 °C on test, with each recordist weighted
-  equally; a chirp-rate formula given the true species is off by 3.48 and 4.66 °C. The goal is an error well under
-  3 °C at every temperature; the estimate meets it only between 20 and 28 °C and is less accurate outside that
-  range.
-- **The main limit.** The temperature estimate mostly reflects when a species usually sings, not how fast this insect
-  is singing. The temperature labels are numbers that 26 recordists type in, and five of them supply 96.9% of the
-  labelled training recordings, so the networks see few examples of one species across a range of temperatures.
-
-The full report follows.
 
 ## The short paper
 
