@@ -8,6 +8,11 @@ needs [uv](https://docs.astral.sh/uv/) and ffmpeg (on macOS `brew install ffmpeg
 
     uvx --from git+https://github.com/Leo-Zh9/insect-chirp-investigation chirp-thermometer recording.wav
 
+That installs the newest code on `main`. To stay on one revision, name its commit (the dependencies still resolve
+afresh; `uv.lock` applies only to a checkout):
+
+    uvx --from git+https://github.com/Leo-Zh9/insect-chirp-investigation@cf538b23f15d07c18eccaf414c37220662e0dfc3 chirp-thermometer recording.wav
+
 The first run installs the package (about 1.4 GB of Python packages, mostly PyTorch) and fetches the weights from
 [Hugging Face](https://huggingface.co/Leo-Zh9/chirp-thermometer) (533 MB, checked file by file against the release
 manifest) into `~/.cache/chirp-thermometer/v1`. On a Mac with uv and ffmpeg installed and empty caches, the first
