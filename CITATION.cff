@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "To cite this work, use the entry below."
-title: "Insect Chirp Investigation"
+title: "Insect Call Classification & Temperature Prediction"
 type: software
 authors:
   - family-names: Zhang
     given-names: Leo
-repository-code: "https://github.com/Leo-Zh9/insect-chirp-investigation"
+repository-code: "https://github.com/Leo-Zh9/insect-call-classification-temperature-prediction"
 license: MIT
 preferred-citation:
   type: generic
@@ -14,4 +14,4 @@ preferred-citation:
     - family-names: Zhang
       given-names: Leo
   year: 2026
-  url: "https://github.com/Leo-Zh9/insect-chirp-investigation"
+  url: "https://github.com/Leo-Zh9/insect-call-classification-temperature-prediction"
