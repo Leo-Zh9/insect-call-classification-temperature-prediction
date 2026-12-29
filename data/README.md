@@ -1,7 +1,7 @@
 # Data: where each file comes from
 
 The repository stores no audio (DECISIONS D1). Caches, spectrogram shards and downloads live under `data/.cache/`,
-which git ignores. Licences and citations are in the top-level README, under "Licences" and "References".
+which git ignores. Licenses and citations are in the top-level README, under "Licenses" and "References".
 
 ## Recording lists and checksums
 

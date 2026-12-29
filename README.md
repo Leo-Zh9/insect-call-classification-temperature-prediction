@@ -1,14 +1,15 @@
 # Insect Chirp Investigation
 
-## The study in plain words
-
 Crickets, katydids and grasshoppers sing, and each species has its own song. Many of them also sing faster when it is
-warmer, a pattern Dolbear described in 1897.
-
-This study trains neural networks to do two things from a recording alone:
+warmer, a pattern Dolbear described in 1897. This study trains neural networks to do two things from a recording alone:
 
 - **Name the species** that is singing, out of 203.
 - **Estimate the air temperature** from how the insect sings.
+
+Both have to work on recordists the networks never heard in training (a recordist is the person who makes a
+recording). A network therefore cannot pass by recognizing a familiar microphone or garden.
+
+## Approach
 
 The recordings come from public sound archives such as xeno-canto and iNaturalist. A network reads each recording as
 a picture of its sound (a spectrogram) and as a measure of the chirp rhythm. Six networks do the work: four name the
@@ -18,27 +19,31 @@ The temperature baseline is a chirp-rate formula fitted on the same training rec
 the networks have to work out from the audio. A second check asks whether the estimate follows the temperature inside
 one species, where knowing the species does not help. The test split stayed locked until after every model choice.
 
-Every score comes from recordists the networks never heard in training (a recordist is the person who makes a
-recording). A network therefore cannot pass by recognising a familiar microphone or garden.
-
-**Results so far:**
+## Results
 
 - **Naming.** On the 91 species the validation recordings cover, the networks name the right species 78.8% of the
   time, and the right species is among the top five guesses 92.6% of the time. On the test split, scored once at the
-  end, those fall to 60.7% and 79.8%. The goal is above 90%.
+  end, those fall to 60.7% and 79.8%. The goal is above 90% for the first guess.
 - **Temperature.** The estimate is off by 2.80 °C on validation and 3.85 °C on test, with each recordist weighted
   equally; a chirp-rate formula given the true species is off by 3.48 and 4.66 °C. The goal is an error well under
-  3 °C at every temperature; the estimate meets it only between 20 and 28 °C and is less accurate outside that
-  range.
+  3 °C at every temperature; on validation the estimate is under 3 °C only between 20 and 28 °C.
 - **The main limit.** The temperature estimate mostly reflects when a species usually sings, not how fast this insect
   is singing. The temperature labels are numbers that 26 recordists type in, and five of them supply 96.9% of the
-  labelled training recordings, so the networks see few examples of one species across a range of temperatures. On
+  labeled training recordings, so the networks see few examples of one species across a range of temperatures. On
   the test split the estimate moves 0.11 °C per degree inside a species, where 1 would follow the temperature.
 
-**Reproduce:** from a clone, `uv run python tools/check_test_read.py` checks the test scores against the saved
-predictions, without weights or audio. [Quick start](#quick-start) runs the trained networks on a recording.
-[Retraining](#reproduce) needs about 95 GB of spectrograms, and the study's source rule now bars the hosts its
-recordings came from. The full report follows the quick start.
+[Scores at a glance](#scores-at-a-glance) gives the scores with their ranges, and [Limitations](#limitations) what they
+leave out.
+
+## Reproduce
+
+From a clone, with [uv](https://docs.astral.sh/uv/), this checks the test scores against the saved predictions,
+without weights or audio:
+
+    uv run python tools/check_test_read.py
+
+[Quick start](#quick-start) runs the trained networks on a recording. [Retraining](#retrain) needs about 95 GB of
+spectrograms, and the study's source rule now bars the hosts its recordings came from.
 
 ## Quick start
 
@@ -132,9 +137,9 @@ with the rule survived the one clean check.
 prediction CSV, without weights or audio. `paper/make_figures.py` rebuilds every number, table and figure in the
 paper from files in this repository. The six
 trained networks are on Hugging Face at [Leo-Zh9/chirp-thermometer](https://huggingface.co/Leo-Zh9/chirp-thermometer)
-under CC BY-NC-SA 4.0, with credits for every training recording; The package, below, shows how to run them.
+under CC BY-NC-SA 4.0, with credits for every training recording. The package, below, shows how to run them.
 
-## Results at a glance
+## Scores at a glance
 
 | Model | Job | Headline on new recordists | Before |
 |---|---|---|---|
@@ -175,25 +180,25 @@ adoption on 8 Dec and no longer counts as a clean test.
 | [iNaturalist](https://www.inaturalist.org) (via GBIF) | Phone recordings by many observers | 4,454 training, 452 held out | Naming |
 | [BioAcoustica](https://bio.acousti.ca) | Mostly Natural History Museum, London tapes | 981 training | Naming |
 | xeno-canto, unused rows | Rows outside the original split | 1,634 training | Naming |
-| [Meteostat](https://meteostat.net) | Hourly air temperature at the nearest weather station | 5,422 matched (train and validation); 647 labelled | Temperature baseline; labels for TW23 |
+| [Meteostat](https://meteostat.net) | Hourly air temperature at the nearest weather station | 5,422 matched (train and validation); 647 labeled | Temperature baseline; labels for TW23 |
 
 With the expanded data (xd_N1), naming trains on 17,576 recordings. New audio now comes only from sources that allow
 AI training: robots.txt open to AI crawlers, no `ai-train=no` or similar reservation, terms that allow automated
-download and machine learning, a per-file licence that allows derivatives, and no account, key or bot check. Fetch
+download and machine learning, a per-file license that allows derivatives, and no account, key or bot check. Fetch
 nothing further from iNaturalist, xeno-canto or observation.org; recordings already held stay (`notes/DECISIONS.md`,
 D41).
 
-### Licences
+### Licenses
 
-The code carries the MIT License (see `LICENSE`). The recordings are not part of it: each keeps its own licence, as
+The code carries the MIT License (see `LICENSE`). The recordings are not part of it: each keeps its own license, as
 below, and this repository redistributes none of them. Part of the audio is CC BY-NC or CC BY-NC-SA, so the data and
 the networks trained on it are for non-commercial use only.
 
 <details>
-<summary>Sources and licence counts</summary>
+<summary>Sources and license counts</summary>
 
 **xeno-canto** (recordings and temperature labels), accessed through GBIF (citation under References).
-Each recording keeps the licence its recordist chose: 81% of those used are CC BY-SA, the rest CC BY-NC-SA,
+Each recording keeps the license its recordist chose: 81% of those used are CC BY-SA, the rest CC BY-NC-SA,
 CC BY-NC-ND, CC BY-NC or CC BY.
 
 **ECOSoundSet** (naming networks only; selection in `data/eco_records.py`, used in `experiments/eco_finetune/`,
@@ -211,7 +216,7 @@ non-commercial research (citation under References).
   the split.
 
 From these three sources, only files under CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA enter; files with a
-no-derivatives licence or none stay out (`notes/DECISIONS.md`, D5). The licence mix:
+no-derivatives license or none stay out (`notes/DECISIONS.md`, D5). The license mix:
 
 | Source | CC BY-NC | CC BY | CC0 | CC BY-SA | CC BY-NC-SA |
 |---|---|---|---|---|---|
@@ -219,10 +224,10 @@ no-derivatives licence or none stay out (`notes/DECISIONS.md`, D5). The licence 
 | BioAcoustica | | 797 | | 184 | |
 | xeno-canto | | | 5 | 767 | 862 |
 
-Every CC BY-family licence among them is version 4.0. `experiments/expand_data/attribution.csv` lists all 7,521
-added recordings with their licence, the credit their source publishes and a link to the recording or observation
+Every CC BY-family license among them is version 4.0. `experiments/expand_data/attribution.csv` lists all 7,521
+added recordings with their license, the credit their source publishes and a link to the recording or observation
 (`data/make_attribution.py` rebuilds it). `data/records.csv` credits the original xeno-canto recordings per
-recording (recordist and licence), and the citation under References credits ECOSoundSet.
+recording (recordist and license), and the citation under References credits ECOSoundSet.
 
 **Meteostat** (hourly weather-station temperatures, `experiments/weather_labels/`), CC BY 4.0. Source: Meteostat and
 its data providers (NOAA ISD and GHCN-Hourly, Deutscher Wetterdienst, METAR and SYNOP).
@@ -283,7 +288,7 @@ each recording twice in one pass:
 Design decisions and their trade-offs: `notes/DECISIONS.md`. Every research question with its status:
 `notes/RESEARCH_QUESTIONS.md`. Experiment index: [`experiments/README.md`](experiments/README.md).
 
-## Results
+## Results in detail
 
 ### Against the targets
 
@@ -479,7 +484,7 @@ Each entry gives a difficulty, the measurement that shows it, what the study tri
 means not overcome by the methods tried (E4). Where an entry has records, they follow it unchanged.
 
 **A recordist on both sides of a split, and copied recordings.** A recordist on both sides lets a network score by
-recognising a microphone and a site, and two sites can host one recording. New data passes a screen of names, dates,
+recognizing a microphone and a site, and two sites can host one recording. New data passes a screen of names, dates,
 places and audio fingerprints: it removes 2,430 iNaturalist, 141 BioAcoustica and 12 xeno-canto files under the
 held-out rules, and 513, 67 and 11 as copies or species conflicts (`experiments/expand_data/README.md`). A later
 audit finds 44 fingerprint hits across a split, all under the copy level, and no id match (D44). Outcome: partly
@@ -536,7 +541,7 @@ and does not run. Outcome: not overcome.
 - **Drawing rare or one-recordist species more often: not run.** The out-of-fold report puts the ceiling of a
   draw change near +1.9 points on the worst-species measure, under the +2.0 it has to show (R23).
 - **More audio for thin classes** (under 100 training recordings): other archives hold 143 fetchable recordings by
-  new recordists under a licence that allows derivatives, across 24 thin classes, one class reaching 20
+  new recordists under a license that allows derivatives, across 24 thin classes, one class reaching 20
   (`experiments/sourcing/thin_class_survey.md`, D4).
 
 </details>
@@ -561,7 +566,7 @@ time in three (R20). Outcome: partly overcome.
 </details>
 
 **Typed labels: few recordists, uneven care.** Every typed label is a number a recordist types beside an upload, and
-the five largest recordists supply 96.9% of fold-1 train, the labelled training recordings
+the five largest recordists supply 96.9% of fold-1 train, the labeled training recordings
 (`experiments/diversity/README.md`). The remarks say where a label comes from: 82.1% carry no caveat, 5.2% describe
 an insect heated or cooled, 0.7% are no measurement (`experiments/temp_labels/README.md`). A weather station's
 reading for the same place and hour differs from the typed label by 2.43 °C on validation, as mean absolute
@@ -617,7 +622,7 @@ and a loss on label differences. None lowers the error on real recordings. Outco
 </details>
 
 **Sources that reserve AI training.** The robots.txt files of the main source sites reserve AI training or disallow
-AI crawlers by name, while most recordings carry a licence that allows reuse (D41). The study keeps the recordings it
+AI crawlers by name, while most recordings carry a license that allows reuse (D41). The study keeps the recordings it
 holds and fetches nothing further from those sites; a gate in code checks every new host (D43), and sourcing stops
 (D46). xeno-canto alone still lists 2,426 usable recordings outside training, 123 of them by 45 new recordists
 (`experiments/sourcing/README.md`). Outcome: a limit the study keeps.
@@ -715,12 +720,12 @@ The observation carries no temperature, so this reading has no truth to check ag
 
 `tools/export_release.py` writes the same files to `data/.cache/release/v1/` from the six training runs, and
 `tools/build_hf_release.py` assembles the Hugging Face folder; `--release DIR` points the command at another copy. The
-weights' licence leaves two points open, stated in the model card: 100 training recordings are CC BY-NC-ND, and CC
-BY-NC-SA does not meet the same-licence condition of the CC BY-SA recordings. Read the
+weights' license leaves two points open, stated in the model card: 100 training recordings are CC BY-NC-ND, and CC
+BY-NC-SA does not meet the same-license condition of the CC BY-SA recordings. Read the
 temperature only for lossless files of the 203 classes, and treat readings below 16 °C or above 28 °C as rough
-(Results).
+(Results in detail).
 
-### Reproduce
+### Retrain
 
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.12 or later. Run from the repository root. Preparation keeps
 about 95 GB of spectrograms. The fetch commands show where the caches come from; the study's own source rule now bars
@@ -745,7 +750,7 @@ to 3, each scored as in `experiments/noise_mix/README.md`:
         --extra-cache inat=data/.cache/expand/inat/v3 --extra-cache bioacoustica=data/.cache/expand/bioacoustica/v3 \
         --extra-cache xc=data/.cache/expand/xc/v3 --noise-mix data/.cache/noise_d9 --seed 0 --out data/.cache/flagship/xd_NZ0
 
-The temperature model TW23 also needs NZ4 and the two station-labelled caches
+The temperature model TW23 also needs NZ4 and the two station-labeled caches
 (`experiments/weather_labels/README.md`, R15 labels). It averages two runs, seeds 2 and 3, and reads each through
 NZ4's species probabilities. The controls xd_TC2 and xd_TC3 are the same line without the two caches:
 
@@ -780,7 +785,7 @@ The weights: `Zhang, L. (2026). chirp-thermometer, release v1. https://huggingfa
 
 ## References
 
-Datasets, cited as their licences ask:
+Datasets, cited as their licenses ask:
 
 - Vellinga W P, Planqué B, Vellinga W (2026). Xeno-canto - Orthoptera sounds from around the world. Xeno-canto
   Foundation for Nature Sounds. Occurrence dataset https://doi.org/10.15468/76yp6j accessed via GBIF.org on
@@ -797,7 +802,7 @@ Published work in the comparison:
 - Faiß & Stowell (2023). PLOS Comput Biol. https://doi.org/10.1371/journal.pcbi.1011541
 - PULSE (2026). https://arxiv.org/abs/2606.13236
 
-## Repository map
+## Repository layout
 
 | Folder | Contents |
 |---|---|
