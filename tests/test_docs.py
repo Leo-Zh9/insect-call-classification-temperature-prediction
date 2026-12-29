@@ -1,5 +1,6 @@
 """The markdown style and path check in tools/check_docs.py (notes/DECISIONS.md P4)."""
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -68,6 +69,15 @@ def test_path_refs():
 def test_scratch_filenames():
     assert cd.SCRATCH.search("notes/draft_plan.md") and cd.SCRATCH.search("data/old/x.csv")
     assert not cd.SCRATCH.search("data/splits_v1/exp1_fold1.csv") and not cd.SCRATCH.search("model/cold.py")
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+def test_ignored_directory_may_be_absent(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", tmp_path], check=True)
+    (tmp_path / ".gitignore").write_text("data/.cache/\n")
+    (tmp_path / "X.md").write_text("See `data/.cache/`, `data/.cache` and `data/none/`.\n")
+    monkeypatch.setattr(cd, "ROOT", tmp_path)
+    assert cd.check() == [("X.md", 1, "path", "data/none/")]
 
 
 @pytest.mark.skipif(shutil.which("git") is None or not (ROOT / ".git").exists(), reason="needs a git checkout")

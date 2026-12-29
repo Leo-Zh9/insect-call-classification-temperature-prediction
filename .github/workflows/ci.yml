@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # The documentation, the published test numbers and the test suite, from a fresh clone.
   test:
