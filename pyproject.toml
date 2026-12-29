@@ -15,7 +15,7 @@ dependencies = [
 chirp-thermometer = "chirp_thermometer.__main__:main"
 
 [project.urls]
-Repository = "https://github.com/Leo-Zh9/insect-chirp-investigation"
+Repository = "https://github.com/Leo-Zh9/insect-call-classification-temperature-prediction"
 Weights = "https://huggingface.co/Leo-Zh9/chirp-thermometer"
 
 [build-system]
